@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     iniciarOcultarEventoEspecial();
     iniciarTecladoGlobal();
     iniciarVideoLogoPortada();
+    iniciarBotonVolverArriba();
 });
 
 
@@ -436,5 +437,62 @@ function iniciarVideoLogoPortada() {
         // Está parado → reproducimos desde el principio
         contenedor.classList.add("activo");
         reproducirVideo();
+    });
+}
+// ========================================
+// 6. BOTÓN VOLVER ARRIBA CON PROGRESO
+// ========================================
+
+function iniciarBotonVolverArriba() {
+    const boton = document.getElementById("botonVolverArriba");
+    if (!boton) return;
+
+    const anilloProgreso = boton.querySelector(".anillo-progreso");
+    const circunferencia = 282.74; // 2 * PI * 45
+
+    function actualizarBoton() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const alturaTotal =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        // 0 = arriba del todo, 1 = abajo del todo
+        const progreso = alturaTotal > 0 ? scrollTop / alturaTotal : 0;
+
+        // Llenamos el anillo según el progreso
+        if (anilloProgreso) {
+            anilloProgreso.style.strokeDashoffset =
+                circunferencia * (1 - progreso);
+        }
+
+        // Aparece a partir de 300px de scroll
+        if (scrollTop > 300) {
+            boton.classList.add("visible");
+        } else {
+            boton.classList.remove("visible");
+        }
+    }
+
+    // Actualizamos al hacer scroll (con requestAnimationFrame para rendimiento)
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                actualizarBoton();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+
+    // Actualizamos al cargar y al redimensionar
+    actualizarBoton();
+    window.addEventListener("resize", actualizarBoton);
+
+    // Al hacer clic, subimos suavemente
+    boton.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 }
