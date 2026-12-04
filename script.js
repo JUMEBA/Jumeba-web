@@ -166,6 +166,7 @@ function iniciarLudoteca() {
         "SHUTTERPOINT STAR WARS",
         "SIMILO: EL SEÑOR DE LOS ANILLOS",
         "BLOOD ON THE CLOCKTOWER"
+        "WONDERLAND WARS"
     ];
 
     const listaJuegos = document.getElementById("lista-juegos");
