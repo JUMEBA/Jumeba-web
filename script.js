@@ -165,7 +165,7 @@ function iniciarLudoteca() {
         "EL SEÑOR DE LOS ANILLOS: BAZAS",
         "SHUTTERPOINT STAR WARS",
         "SIMILO: EL SEÑOR DE LOS ANILLOS",
-        "BLOOD ON THE CLOCKTOWER"
+        "BLOOD ON THE CLOCKTOWER",
         "WONDERLAND WARS"
     ];
 
